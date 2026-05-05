@@ -1,4 +1,4 @@
-import pickle
+import pickle as pkl
 from datetime import datetime
 from fastapi import FastAPI, HTTPException, Request, Form
 from fastapi.responses import HTMLResponse, RedirectResponse
@@ -12,12 +12,11 @@ templates = Jinja2Templates(directory="templates")
 # Load ML Model
 try:
     with open("LogisticRegression.pickle", "rb") as f:
-        model = pickle.load(f)
+        model = pkl.load(f)
 except Exception as e:
     model = None
     print(f"Warning: Model could not be loaded. {e}")
 
-# Initial Data (Global list)
 posts = [
     {
         "id": 1, 
@@ -59,7 +58,6 @@ async def add_post(
         # Log to terminal for debugging
         print(f"DEBUG AI: Input: {clean_content[:30]}... -> Predicted: {category}")
 
-    # 4. Create new post dictionary
     new_post = {
         "id": new_id,
         "author": author,
@@ -78,7 +76,6 @@ async def delete_post(post_id: int):
     posts = [p for p in posts if p["id"] != post_id]
     return RedirectResponse(url="/", status_code=303)
 
-# --- API ROUTES ---
 
 @app.get("/api/posts")
 def get_api_posts():
